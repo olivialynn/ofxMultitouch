@@ -2,6 +2,7 @@
 
 #include "ofMain.h"
 #include "ofxMultitouch.h"
+#include <list>
 
 class ofApp : public ofBaseApp{
 
@@ -21,5 +22,7 @@ class ofApp : public ofBaseApp{
 		void touchDown(ofTouchEventArgs& touch);
 		void touchMoved(ofTouchEventArgs& touch);
 		void touchUp(ofTouchEventArgs& touch);
+
+		std::list<ofTouchEventArgs> touches;
 		
 };

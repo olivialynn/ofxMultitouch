@@ -1,8 +1,4 @@
 #include "ofApp.h"
-#include <list>
-
-// make a list to keep track of active touches
-list <ofTouchEventArgs> touches;
 
 
 //--------------------------------------------------------------
@@ -35,9 +31,8 @@ void ofApp::draw(){
 
 	// Draw circles
 	ofSetColor(255, 255, 255, 150);
-	list<ofTouchEventArgs> ::iterator it;
-	for (it = touches.begin(); it != touches.end(); ++it) {
-		ofDrawCircle((*it).x, (*it).y, 40);
+	for (const auto& touch : touches) {
+		ofDrawCircle(touch.x, touch.y, 40);
 	}
 
 }
@@ -77,10 +72,10 @@ void ofApp::touchDown(ofTouchEventArgs & touch) {
 //--------------------------------------------------------------
 void ofApp::touchMoved(ofTouchEventArgs & touch) {
 	// Move the corresponding circle
-	std::list <ofTouchEventArgs> ::iterator it;
-	for (it = touches.begin(); it != touches.end(); ++it) {
-		if (it->id == touch.id) {
-			*it = touch;
+	for (auto& existingTouch : touches) {
+		if (existingTouch.id == touch.id) {
+			existingTouch = touch;
+			break;
 		}
 	}
 }
@@ -88,14 +83,9 @@ void ofApp::touchMoved(ofTouchEventArgs & touch) {
 //--------------------------------------------------------------
 void ofApp::touchUp(ofTouchEventArgs & touch) {
 	// Remove the corresponding circle
-	ofTouchEventArgs touchToRemove;
-	std::list <ofTouchEventArgs> ::iterator it;
-	for (it = touches.begin(); it != touches.end(); ++it) {
-		if (it->id == touch.id) {
-			touchToRemove = *it;
-		}
-	}
-	touches.remove(touchToRemove);
+	touches.remove_if([&](const ofTouchEventArgs& existingTouch) {
+		return existingTouch.id == touch.id;
+	});
 }
 
 void ofApp::exit(){
